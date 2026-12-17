@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/send_email.php", "destination": "/api/send_email" }
+    {
+      "source": "/send_email.php",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/puertas",
+      "destination": "/puertas.html"
+    }
   ]
 }

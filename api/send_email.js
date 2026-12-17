@@ -1,3 +1,5 @@
+import { put } from '@vercel/blob';
+import { randomUUID } from 'node:crypto';
 /**
  * RI Aluminum — Email Handler (Vercel Serverless Function)
  * Replaces send_email.php — uses Resend instead of PHP mail()
@@ -65,6 +67,8 @@ export default async function handler(req, res) {
 
   const productLabel = PRODUCT_LABELS[product_interest] || product_interest || 'No especificado';
 
+  const id = randomUUID();
+  const campaign = clean(body.campaign).replace(/[^a-zA-Z0-9 ._/-]/g, '').slice(0, 200);
   const row = (label, value) => `
     <tr>
       <td style="padding:12px 0;border-bottom:1px solid #f0ebe3;">
@@ -97,6 +101,8 @@ export default async function handler(req, res) {
         ${row('Teléfono', `<a href="tel:${phone}" style="color:#151210;text-decoration:none;">${phone}</a>`)}
         ${row('Correo Electrónico', email ? `<a href="mailto:${email}" style="color:#151210;text-decoration:none;">${email}</a>` : 'No provisto')}
         ${row('Producto de Interés', productLabel)}
+        ${row('Referencia', id)}
+        ${row('Campaña', campaign || 'Directo')}
         <tr>
           <td style="padding:12px 0;">
             <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9a6f3a;">Mensaje / Medidas</span><br>
@@ -140,7 +146,17 @@ export default async function handler(req, res) {
 </body></html>`;
 
   try {
-    // Send notification to business
+    const created = new Date().toISOString();
+    const record = { id, created, name, email, phone, product_interest, message, campaign };
+    await put(`estimados/${created.slice(0, 10)}/${id}.json`, JSON.stringify(record), {
+      access: 'private', contentType: 'application/json'
+    });
+  } catch {
+    console.error('Error al registrar estimado', id);
+    return res.status(503).json({ success: false });
+  }
+
+  try {
     const notification = {
       from:    `${SITE_NAME} <noreply@richardsonindustrialpr.com>`,
       to:      [RECIPIENT_EMAIL],
@@ -148,21 +164,24 @@ export default async function handler(req, res) {
       html:    htmlBody,
     };
     if (email) notification.replyTo = email;
-    await resend.emails.send(notification);
+    const result = await resend.emails.send(notification);
+    if (!result.data?.id) throw new Error('Aviso rechazado');
+    console.info('Estimado notificado', id, result.data.id);
 
     // Send email confirmation only when the client provides an address.
     if (email) {
-      await resend.emails.send({
+      const confirmation = await resend.emails.send({
         from:    `${SITE_NAME} <info@richardsonindustrialpr.com>`,
         to:      [email],
         subject: `Recibimos su solicitud — ${SITE_NAME}`,
         html:    confirmHtml,
       });
+      if (confirmation.error) console.warn("Confirmación pendiente", id);
     }
 
-    return res.status(200).json({ success: true, message: 'Solicitud enviada exitosamente.' });
-  } catch (error) {
-    console.error('Resend error:', error);
-    return res.status(500).json({ success: false, message: 'No se pudo enviar el correo. Intente de nuevo.' });
+  } catch {
+    console.error('Revisar notificación del estimado', id);
+    return res.status(200).json({ success: true, id, pending: true });
   }
+  return res.status(200).json({ success: true, id });
 }

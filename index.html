@@ -22,7 +22,7 @@
   <!-- ── Twitter Card ── -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Puertas y Ventanas de Aluminio en Puerto Rico | RI Aluminum" />
-  <meta name="twitter:description" content="Fabricación e instalación a la medida en toda Puerto Rico." />
+  <meta name="twitter:description" content="Fabricación e instalación a la medida en todo Puerto Rico." />
   <meta name="twitter:image" content="https://richardsonindustrialpr.com/images/hero-puerta-principal.webp" />
 
   <!-- ── Local Business Schema ── -->
@@ -94,7 +94,8 @@
 
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1712" />
+  <script defer src="/campaign.js"></script>
 </head>
 
 <body>
@@ -110,7 +111,7 @@
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
-      <li><a href="#catalog" onclick="closeMenu()">Lo que trabajamos</a></li>
+      <li><a href="#catalog" onclick="closeMenu()">Productos</a></li>
       <li><a href="#galeria" onclick="closeMenu()">Galería</a></li>
       <li><a href="#appointment" onclick="closeMenu()">Agendar visita</a></li>
       <li><a href="#estimate" class="nav-cta" onclick="closeMenu()">Solicitar estimado</a></li>
@@ -118,22 +119,20 @@
   </nav>
 
   <main id="main-content">
-  <header id="inicio" class="hero">
-    <img class="hero-bg" src="images/hero-puerta-principal.webp" width="943" height="1215" fetchpriority="high" alt="Puerta principal de madera fabricada e instalada por RI Aluminum en Puerto Rico" />
-
-    <div class="hero-top">
-      <span class="hero-kicker">Puertas · Ventanas · Closets · Barandales</span>
-      <span class="hero-tag">Diseño. Calidad. Confianza.</span>
-    </div>
-
-    <h1 class="sr-only">Puertas y ventanas a la medida</h1>
-
-    <div class="hero-bottom">
-      <div class="hero-pitch">
-        <p>RI Aluminum fabrica e instala puertas, ventanas, closets y barandales en aluminio, cristal y madera para hogares y negocios en Puerto Rico.</p>
-        <a class="hero-order" href="https://wa.me/19393491440?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20de%20puertas%2C%20ventanas%20o%20barandales.%20%20Puedo%20enviar%20fotos." target="_blank" rel="noopener">Continuar por WhatsApp</a>
+  <header id="inicio" class="showcase">
+    <div class="intro">
+      <p class="location">Fabricación e instalación en Puerto Rico</p>
+      <h1>Puertas y ventanas a la medida</h1>
+      <p>Elige el diseño, el acabado y el material. Fabricamos e instalamos puertas, ventanas, closets y barandales para tu hogar o negocio.</p>
+      <div class="actions">
+        <a href="#estimate">Pedir estimado gratis</a>
+        <a href="https://wa.me/19393491440?text=Hola%2C%20quiero%20cotizar%20un%20proyecto.%20Puedo%20enviar%20fotos." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
       </div>
     </div>
+    <a class="featured" href="/puertas">
+      <img src="images/hero-puerta-principal.webp" fetchpriority="high" alt="Puerta principal de madera instalada por RI Aluminum" />
+      <span>Ver puertas de entrada</span>
+    </a>
   </header>
 
   <div class="ticker-bar">
@@ -170,7 +169,7 @@
     <div class="section-center reveal">
       <div class="section-eyebrow center"><span></span>Lo que trabajamos<span></span></div>
       <h2 class="section-h2">Nuestras<br /><em>especialidades</em></h2>
-      <p>Fabricación e instalación a la medida en aluminio, cristal y madera para hogares y negocios en toda Puerto Rico.</p>
+      <p>Fabricación e instalación a la medida en aluminio, cristal y madera para hogares y negocios en todo Puerto Rico.</p>
     </div>
 
     <div class="category-grid">
@@ -514,7 +513,7 @@
     <div class="section-center reveal">
       <div class="section-eyebrow center"><span></span>Reseñas<span></span></div>
       <h2 class="section-h2">Lo que dicen<br /><em>nuestros clientes</em></h2>
-      <p>Resultados reales de clientes satisfechos en toda Puerto Rico.</p>
+      <p>Resultados reales de clientes satisfechos en todo Puerto Rico.</p>
     </div>
     <div class="reviews-grid reveal">
       <div class="review-card">
@@ -561,10 +560,6 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="reviews-cta reveal">
-      <!-- TODO: reemplazar # con la URL real del perfil de Google Business. -->
-      <a href="#" class="btn-ghost-dark" data-todo="TODO_GOOGLE_BUSINESS_URL">Ver todas nuestras reseñas en Google</a>
     </div>
   </section>
 
@@ -620,7 +615,7 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=1712"></script>
 
   <!-- ── Gallery Modal ── -->
   <div id="galleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galleryModalCaption" tabindex="-1" inert>

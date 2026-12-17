@@ -1,3 +1,11 @@
+function contactLink() {
+  const link = document.createElement('a');
+  link.href = 'https://wa.me/19393491440?text=Hola%2C%20quiero%20confirmar%20mi%20estimado';
+  link.textContent = 'Continuar por WhatsApp';
+  link.style.textDecoration = 'underline';
+  return link;
+}
+
 const whatsappNumber = '19393491440';
 
 function toggleMenu() {
@@ -150,7 +158,8 @@ async function handleSubmit(event) {
   try {
     const response = await fetch(form.action, {
       method: 'POST',
-      body: new FormData(form)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), campaign })
     });
     const data = await response.json();
 
@@ -161,10 +170,17 @@ async function handleSubmit(event) {
       messageBox.className = 'form-message is-success';
     }
     form.reset();
+    trackLead('generate_lead');
+    if (data.pending) {
+      messageBox.textContent = 'Solicitud registrada. El aviso al equipo está pendiente. ';
+      messageBox.append(contactLink());
+      return;
+    }
     window.location.assign('/gracias.html');
   } catch (error) {
     if (messageBox) {
-      messageBox.textContent = error.message || 'No se pudo enviar. Intente nuevamente o comuníquese por WhatsApp.';
+      messageBox.textContent = 'No pudimos confirmar el envío. ';
+      messageBox.append(contactLink());
       messageBox.className = 'form-message is-error';
     }
   } finally {

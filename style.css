@@ -1200,20 +1200,20 @@ body { background: #fff; color: var(--dark); }
 /* Portada y campaña de puertas */
 .navbar .logo-img { width: auto; height: 3.5rem; }
 .nav-links a.nav-cta, .actions a:first-child {
-  background: #8c4a26;
-  color: white;
+  background: var(--dark);
+  color: #fff;
   border-color: transparent;
 }
 .nav-links a.nav-cta { border-radius: .5rem; }
 .showcase {
   display: grid;
   grid-template-columns: 52% 48%;
-  background: #112c2c;
-  color: white;
+  background: #fff;
+  color: var(--dark);
 }
 .intro { padding: clamp(3rem, 6vw, 7rem) 5vw; align-self: center; }
 .intro .location {
-  color: #ffc497;
+  color: rgba(18,18,18,.62);
   font-weight: 800;
   font-size: .875rem;
   letter-spacing: .09em;
@@ -1224,19 +1224,18 @@ body { background: #fff; color: var(--dark); }
   line-height: 1.02;
   letter-spacing: -.055em;
   margin: 1.5rem 0;
-  color: white;
+  color: var(--dark);
 }
-.intro p { font-size: 1.125rem; line-height: 1.6; max-width: 34rem; color: #eff6f5; }
+.intro p { font-size: 1.125rem; line-height: 1.6; max-width: 34rem; color: rgba(18,18,18,.72); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .actions a, .featured span {
   padding: 1rem 1.2rem;
-  border: 1px solid #bed2cf;
+  border: 1px solid rgba(18,18,18,.65);
   border-radius: .55rem;
   font-weight: 800;
-  color: white;
+  color: var(--dark);
 }
-.actions a:first-child, .featured span { color: #182926; background: #ffbc85; }
-.actions a:hover, .featured:hover span { background: white; color: #112c2c; }
+.actions a:hover, .featured:hover span { background: #f7f7f5; color: var(--dark); }
 .featured { position: relative; overflow: hidden; }
 .featured img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .featured span { position: absolute; bottom: 2rem; left: 2rem; background: white; border: none; }
